@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output = "../src/generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -19,6 +19,12 @@ enum UserStatus {
   SUSPENDED
 }
 
+enum AttendanceStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABSENT
+}
+
 model User {
   id           String     @id @default(uuid()) @db.Uuid
   firstName    String
@@ -27,6 +33,8 @@ model User {
   passwordHash String
   role         UserRole
   status       UserStatus @default(ACTIVE)
+
+  attendances Attendance[]
 
   memberships TeamMembership[]
   auditLogs   AuditLog[]
@@ -89,4 +97,47 @@ model AuditLog {
   @@index([userId, createdAt])
   @@index([entity, entityId])
   @@map("audit_logs")
+}
+
+model Shift {
+  id              String  @id @default(uuid()) @db.Uuid
+  code            String  @unique
+  name            String
+  startTime       String
+  endTime         String
+  durationMinutes Int
+  isActive        Boolean @default(true)
+
+  attendances Attendance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("shifts")
+}
+
+model Attendance {
+  id      String @id @default(uuid()) @db.Uuid
+  userId  String @db.Uuid
+  shiftId String @db.Uuid
+
+  workDate   DateTime  @db.Date
+  checkInAt  DateTime  @db.Timestamptz(3)
+  checkOutAt DateTime? @db.Timestamptz(3)
+
+  lateMinutes   Int              @default(0)
+  workedMinutes Int?
+  status        AttendanceStatus @default(IN_PROGRESS)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  shift Shift @relation(fields: [shiftId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, shiftId, workDate])
+  @@index([userId, workDate])
+  @@index([shiftId, workDate])
+  @@index([status, workDate])
+  @@map("attendances")
 }
