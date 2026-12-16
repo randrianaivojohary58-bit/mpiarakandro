@@ -19,6 +19,15 @@ enum UserStatus {
   SUSPENDED
 }
 
+enum ProspectStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CONVERTED
+  LOST
+  ARCHIVED
+}
+
 enum AttendanceStatus {
   IN_PROGRESS
   COMPLETED
@@ -39,6 +48,13 @@ model User {
   memberships TeamMembership[]
   auditLogs   AuditLog[]
 
+  createdProspects        Prospect[]         @relation("ProspectCreator")
+  ownedProspects          Prospect[]         @relation("ProspectOwner")
+  firstContactedProspects Prospect[]         @relation("ProspectFirstContact")
+  prospectTransfersFrom   ProspectTransfer[] @relation("ProspectTransferFrom")
+  prospectTransfersTo     ProspectTransfer[] @relation("ProspectTransferTo")
+  prospectTransfersBy     ProspectTransfer[] @relation("ProspectTransferActor")
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -54,6 +70,7 @@ model Team {
   isActive    Boolean @default(true)
 
   memberships TeamMembership[]
+  prospects   Prospect[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -140,4 +157,65 @@ model Attendance {
   @@index([shiftId, workDate])
   @@index([status, workDate])
   @@map("attendances")
+}
+
+model Prospect {
+  id               String  @id @default(uuid()) @db.Uuid
+  teamId           String  @db.Uuid
+  createdById      String  @db.Uuid
+  ownerMailingId   String? @db.Uuid
+  firstContactById String? @db.Uuid
+
+  displayName String
+  externalId  String?
+  platform    String?
+  country     String?
+  language    String?
+  notes       String?
+
+  status         ProspectStatus @default(NEW)
+  firstContactAt DateTime?      @db.Timestamptz(3)
+  lastActivityAt DateTime?      @db.Timestamptz(3)
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Restrict)
+
+  createdBy User @relation("ProspectCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  ownerMailing User? @relation("ProspectOwner", fields: [ownerMailingId], references: [id], onDelete: Restrict)
+
+  firstContactBy User? @relation("ProspectFirstContact", fields: [firstContactById], references: [id], onDelete: Restrict)
+
+  transfers ProspectTransfer[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([teamId, status])
+  @@index([ownerMailingId, status])
+  @@index([createdById])
+  @@index([firstContactAt])
+  @@map("prospects")
+}
+
+model ProspectTransfer {
+  id              String   @id @default(uuid()) @db.Uuid
+  prospectId      String   @db.Uuid
+  fromUserId      String   @db.Uuid
+  toUserId        String   @db.Uuid
+  transferredById String   @db.Uuid
+  reason          String?
+  transferredAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  prospect Prospect @relation(fields: [prospectId], references: [id], onDelete: Restrict)
+
+  fromUser User @relation("ProspectTransferFrom", fields: [fromUserId], references: [id], onDelete: Restrict)
+
+  toUser User @relation("ProspectTransferTo", fields: [toUserId], references: [id], onDelete: Restrict)
+
+  transferredBy User @relation("ProspectTransferActor", fields: [transferredById], references: [id], onDelete: Restrict)
+
+  @@index([prospectId, transferredAt])
+  @@index([fromUserId])
+  @@index([toUserId])
+  @@map("prospect_transfers")
 }
