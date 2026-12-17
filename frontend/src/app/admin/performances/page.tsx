@@ -2,23 +2,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 
 type User = {
   firstName?: string;
   lastName?: string;
   role?: string;
 };
-
-const modules = [
-  { label: "Tableau de bord", href: "/admin", icon: "▦" },
-  { label: "Gestion des agents", href: "/admin/agents", icon: "♙" },
-  { label: "Gestion des équipes", href: "/admin/equipes", icon: "♧" },
-  { label: "Performances et KPI", href: "/admin/performances", icon: "▥" },
-  { label: "Transferts", href: "/admin/transferts", icon: "⇄" },
-  { label: "Présences et horaires", href: "/admin/presences", icon: "◷" },
-  { label: "Paramètres", href: "/admin/parametres", icon: "⚙" },
-];
 
 const mailingKpis = [
   "Prospects créés",
@@ -41,41 +30,22 @@ const goldKpis = [
 const teams = ["TEAM-01", "TEAM-02", "TEAM-03", "TEAM-04", "TEAM-05"];
 
 export default function PerformancesPage() {
-  const router = useRouter();
-
   const [user, setUser] = useState<User | null>(null);
   const [period, setPeriod] = useState("Aujourd'hui");
   const [role, setRole] = useState("ALL");
   const [team, setTeam] = useState("ALL");
 
   useEffect(() => {
-    const token = sessionStorage.getItem("accessToken");
     const storedUser = sessionStorage.getItem("user");
 
-    if (!token || !storedUser) {
-      router.replace("/");
-      return;
-    }
+    if (!storedUser) return;
 
     try {
-      const parsedUser = JSON.parse(storedUser);
-
-      if (parsedUser.role !== "ADMIN") {
-        router.replace("/");
-        return;
-      }
-
-      setUser(parsedUser);
+      setUser(JSON.parse(storedUser));
     } catch {
-      sessionStorage.clear();
-      router.replace("/");
+      setUser(null);
     }
-  }, [router]);
-
-  function logout() {
-    sessionStorage.clear();
-    router.replace("/");
-  }
+  }, []);
 
   function renderKpiList(items: string[]) {
     return (
@@ -91,54 +61,7 @@ export default function PerformancesPage() {
   }
 
   return (
-    <main className="admin-layout">
-      <aside className="admin-sidebar">
-        <div className="admin-brand">
-          <span className="admin-brand-icon">CC</span>
-          <div>
-            <strong>CALL CENTER</strong>
-            <small>MANAGER</small>
-          </div>
-        </div>
-
-        <div className="admin-user">
-          <div className="admin-avatar">
-            {user?.firstName?.charAt(0).toUpperCase() || "A"}
-          </div>
-          <div>
-            <strong>
-              {user
-                ? `${user.firstName || ""} ${user.lastName || ""}`
-                : "Chargement..."}
-            </strong>
-            <span>Administrateur</span>
-          </div>
-        </div>
-
-        <div className="admin-nav-label">ESPACE ADMINISTRATION</div>
-
-        <nav className="admin-nav">
-          {modules.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={
-                item.href === "/admin/performances" ? "active" : ""
-              }
-            >
-              <span>{item.icon}</span> {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="admin-sidebar-bottom">
-          <button type="button" onClick={logout}>
-            <span>↪</span> Se déconnecter
-          </button>
-        </div>
-      </aside>
-
-      <section className="admin-content">
+    <>
         <header className="admin-header">
           <div>
             <span className="admin-eyebrow">ADMINISTRATION / PERFORMANCE</span>
@@ -396,7 +319,6 @@ export default function PerformancesPage() {
         <footer className="admin-footer">
           CALL CENTER MANAGER <span>•</span> Performances et KPI
         </footer>
-      </section>
-    </main>
+    </>
   );
 }

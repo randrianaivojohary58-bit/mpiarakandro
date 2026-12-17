@@ -203,7 +203,14 @@ const availablePlatforms = useMemo(
   return (
     <main className="mailing-layout">
       <aside className="mailing-sidebar">
-        <div className="sidebar-brand">Call Center Manager</div>
+        <div className="sidebar-brand">
+          <img
+            src="/images/logo.webp"
+            alt="Logo CALL CENTER MANAGER"
+            className="mailing-brand-logo"
+          />
+          <span>CALL CENTER<br />MANAGER</span>
+        </div>
         <div className="sidebar-user">
           Agent Mailing · Team 1
         </div>

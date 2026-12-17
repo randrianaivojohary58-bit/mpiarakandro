@@ -1,0 +1,852 @@
+
+/* =========================================
+   GOLD CALLER — PREMIUM WORKSPACE
+   ========================================= */
+
+.gold-layout {
+  --gold-sidebar: #29262E;
+  --gold-background: #F1F2F4;
+  --gold-card: #FFFFFF;
+  --gold-primary: #80608A;
+  --gold-primary-light: #EEE8F1;
+  --gold-brown: #987654;
+  --gold-text: #34313A;
+  --gold-muted: #77727D;
+  --gold-border: #E5E3E8;
+
+  display: grid;
+  grid-template-columns: 245px minmax(350px, 1fr) 285px;
+  min-height: 100vh;
+  background: var(--gold-background);
+  color: var(--gold-text);
+  font-family: inherit;
+}
+
+/* SIDEBAR GAUCHE */
+
+.gold-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 650px;
+  padding: 24px 17px;
+  overflow-y: auto;
+  background: var(--gold-sidebar);
+  color: white;
+}
+
+.gold-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid #423B47;
+}
+
+.gold-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.gold-brand strong,
+.gold-brand small {
+  display: block;
+}
+
+.gold-brand strong {
+  font-size: 12px;
+  letter-spacing: .7px;
+}
+
+.gold-brand small {
+  margin-top: 4px;
+  color: #C1A5C9;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.gold-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 23px 0;
+  padding: 13px 10px;
+  border: 1px solid #49404E;
+  border-radius: 12px;
+  background: #342F39;
+}
+
+.gold-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #594663;
+  color: #E5D5EA;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.gold-profile-info {
+  min-width: 0;
+}
+
+.gold-profile-info strong,
+.gold-profile-info span,
+.gold-profile-info small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gold-profile-info strong {
+  color: white;
+  font-size: 12px;
+}
+
+.gold-profile-info span {
+  margin-top: 4px;
+  color: #C6A9D0;
+  font-size: 11px;
+}
+
+.gold-profile-info small {
+  margin-top: 4px;
+  color: #AAA0B0;
+  font-size: 10px;
+}
+
+.gold-sidebar-title {
+  margin: 4px 0 13px;
+  color: #AAA0B0;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+/* OBJECTIFS ET INDICATEURS */
+
+.gold-performance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.gold-performance-card {
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: rgba(255,255,255,.055);
+}
+
+.gold-kpi-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.gold-kpi-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.gold-kpi-label {
+  color: #D8D2DC;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.gold-kpi-values {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 11px 0 9px;
+}
+
+.gold-kpi-values strong {
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.gold-kpi-values span {
+  color: #B9B2BF;
+  font-size: 9px;
+}
+
+.gold-kpi-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,.13);
+}
+
+.gold-kpi-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.gold-kpi-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #C6C0CB;
+  font-size: 9px;
+}
+
+.gold-kpi-bottom strong {
+  font-weight: 750;
+}
+
+/* CODE COULEUR DES OBJECTIFS */
+
+.gold-performance-card.red .gold-kpi-icon {
+  background: rgba(201,130,137,.18);
+  color: #D99AA0;
+}
+
+.gold-performance-card.red .gold-kpi-bottom strong {
+  color: #D99AA0;
+}
+
+.gold-performance-card.red .gold-kpi-progress-bar {
+  background: #C98289;
+}
+
+.gold-performance-card.green .gold-kpi-icon {
+  background: rgba(131,185,157,.18);
+  color: #9BC9AD;
+}
+
+.gold-performance-card.green .gold-kpi-bottom strong {
+  color: #9BC9AD;
+}
+
+.gold-performance-card.green .gold-kpi-progress-bar {
+  background: #83B99D;
+}
+
+.gold-performance-card.purple .gold-kpi-icon {
+  background: rgba(169,138,181,.18);
+  color: #C6A9D0;
+}
+
+.gold-performance-card.purple .gold-kpi-bottom strong {
+  color: #C6A9D0;
+}
+
+.gold-performance-card.purple .gold-kpi-progress-bar {
+  background: #A98AB5;
+}
+
+.gold-performance-card.gold .gold-kpi-icon {
+  background: rgba(185,155,120,.18);
+  color: #CBB18F;
+}
+
+.gold-performance-card.gold .gold-kpi-bottom strong {
+  color: #CBB18F;
+}
+
+.gold-performance-card.gold .gold-kpi-progress-bar {
+  background: #B99B78;
+}
+
+.gold-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #423B47;
+}
+
+.gold-sidebar-bottom button {
+  width: 100%;
+  padding: 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #D0CBD3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gold-sidebar-bottom button:hover {
+  background: #423747;
+  color: white;
+}
+
+/* ZONE CENTRALE */
+
+.gold-main {
+  min-width: 0;
+  padding: 27px 25px;
+}
+
+.gold-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.gold-eyebrow {
+  color: var(--gold-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.gold-header h1 {
+  margin: 6px 0;
+  color: var(--gold-text);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.gold-header p {
+  margin: 0;
+  color: var(--gold-muted);
+  font-size: 12px;
+}
+
+.gold-header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  background: white;
+  color: var(--gold-text);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.gold-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #70A987;
+  box-shadow: 0 0 0 3px #E7F2EA;
+}
+
+.gold-welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 145px;
+  padding: 23px;
+  margin-bottom: 19px;
+  overflow: hidden;
+  border: 1px solid #DDD3E3;
+  border-radius: 15px;
+  background: linear-gradient(115deg, #E9E3ED, #F5F1F6);
+}
+
+.gold-welcome > div:first-child {
+  position: relative;
+  z-index: 1;
+}
+
+.gold-welcome span {
+  color: var(--gold-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.gold-welcome h2 {
+  margin: 9px 0 6px;
+  color: var(--gold-text);
+  font-size: 23px;
+}
+
+.gold-welcome p {
+  margin: 0;
+  color: #706B76;
+  font-size: 12px;
+}
+
+.gold-welcome-symbol {
+  color: rgb(118 87 127 / 12%);
+  font-size: 105px;
+  font-weight: 900;
+}
+
+/* PANELS */
+
+.gold-panel {
+  min-width: 0;
+  padding: 18px;
+  margin-bottom: 17px;
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 3px 14px rgb(35 30 40 / 3%);
+}
+
+.gold-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #EFEDF1;
+}
+
+.gold-panel-heading h2 {
+  margin: 5px 0 0;
+  color: var(--gold-text);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.gold-coming {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #F1EAE3;
+  color: #89684D;
+  font-size: 9px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* LIVE */
+
+.gold-live-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 17px;
+  padding-top: 17px;
+}
+
+.gold-live-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  border: 1px dashed #CFC3D5;
+  border-radius: 12px;
+  background: #F8F5F9;
+}
+
+.gold-live-visual > span {
+  color: var(--gold-primary);
+  font-size: 32px;
+}
+
+.gold-live-visual strong {
+  margin-top: 10px;
+  color: var(--gold-text);
+  font-size: 15px;
+}
+
+.gold-live-visual small {
+  margin-top: 5px;
+  color: var(--gold-muted);
+  font-size: 10px;
+}
+
+.gold-live-information {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.gold-live-information div small,
+.gold-live-information div strong {
+  display: block;
+}
+
+.gold-live-information div small {
+  color: var(--gold-muted);
+  font-size: 10px;
+}
+
+.gold-live-information div strong {
+  margin-top: 5px;
+  color: var(--gold-text);
+  font-size: 12px;
+}
+
+.gold-live-information button,
+.gold-comment-composer button {
+  min-height: 39px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--gold-primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gold-layout button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* APPEL */
+
+.gold-call-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  text-align: center;
+}
+
+.gold-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--gold-primary-light);
+  color: var(--gold-primary);
+  font-size: 23px;
+}
+
+.gold-call-empty strong {
+  color: var(--gold-text);
+  font-size: 13px;
+}
+
+.gold-call-empty p {
+  max-width: 340px;
+  margin: 7px 0 0;
+  color: var(--gold-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* COMMENTAIRES */
+
+.gold-comment-types {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.gold-comment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #FAF9FB;
+}
+
+.gold-comment-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mailing-avatar {
+  background: #EAF1ED;
+  color: #56816A;
+}
+
+.admin-avatar {
+  background: var(--gold-primary-light);
+  color: var(--gold-primary);
+}
+
+.gold-comment-item strong {
+  color: var(--gold-text);
+  font-size: 11px;
+}
+
+.gold-comment-item p {
+  margin: 5px 0 0;
+  color: var(--gold-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.gold-comment-composer {
+  display: flex;
+  gap: 8px;
+}
+
+.gold-comment-composer input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--gold-border);
+  border-radius: 9px;
+  background: #FAFAFB;
+  font-size: 11px;
+}
+
+.gold-comment-composer button {
+  min-width: 75px;
+}
+
+.gold-integration-note {
+  display: block;
+  margin-top: 9px;
+  color: var(--gold-muted);
+  font-size: 9px;
+}
+
+.gold-footer {
+  padding: 17px 0 5px;
+  border-top: 1px solid var(--gold-border);
+  color: #85808B;
+  font-size: 10px;
+  text-align: center;
+}
+
+.gold-footer span {
+  color: var(--gold-brown);
+}
+
+/* PANNEAU DROIT */
+
+.gold-actions-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  padding: 27px 17px;
+  overflow-y: auto;
+  border-left: 1px solid var(--gold-border);
+  background: #FAF9FB;
+}
+
+.gold-actions-heading {
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.gold-actions-heading h2 {
+  margin: 7px 0 0;
+  color: var(--gold-text);
+  font-size: 17px;
+}
+
+.gold-action-group {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.gold-action-group h3 {
+  margin: 0 0 12px;
+  color: var(--gold-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.gold-action-group > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 9px;
+  margin-bottom: 9px;
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  background: white;
+  text-align: left;
+}
+
+.gold-action-group > button > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--gold-primary-light);
+  color: var(--gold-primary);
+  font-size: 17px;
+}
+
+.gold-action-group > button strong,
+.gold-action-group > button small {
+  display: block;
+}
+
+.gold-action-group > button strong {
+  color: var(--gold-text);
+  font-size: 10px;
+}
+
+.gold-action-group > button small {
+  margin-top: 5px;
+  color: var(--gold-muted);
+  font-size: 9px;
+}
+
+.gold-action-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--gold-muted);
+  font-size: 10px;
+}
+
+.gold-action-group select {
+  width: 100%;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid var(--gold-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--gold-text);
+  font-size: 11px;
+}
+
+.gold-availability-note {
+  color: var(--gold-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.gold-actions-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--gold-muted);
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1150px) {
+  .gold-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .gold-actions-sidebar {
+    position: static;
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    height: auto;
+    border-top: 1px solid var(--gold-border);
+    border-left: 0;
+  }
+
+  .gold-actions-heading,
+  .gold-actions-footer {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .gold-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gold-sidebar {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 17px;
+  }
+
+  .gold-profile {
+    margin: 15px 0;
+  }
+
+  .gold-performance-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gold-sidebar-bottom {
+    margin-top: 12px;
+  }
+
+  .gold-main {
+    padding: 20px 14px;
+  }
+
+  .gold-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gold-header h1 {
+    font-size: 21px;
+  }
+
+  .gold-welcome {
+    min-height: 125px;
+    padding: 17px;
+  }
+
+  .gold-welcome h2 {
+    font-size: 20px;
+  }
+
+  .gold-welcome-symbol {
+    font-size: 70px;
+  }
+
+  .gold-live-content {
+    grid-template-columns: 1fr;
+  }
+
+  .gold-actions-sidebar {
+    display: block;
+    padding: 20px 15px;
+  }
+
+  .gold-actions-footer {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gold-performance-list {
+    grid-template-columns: 1fr;
+  }
+
+  .gold-comment-composer {
+    flex-direction: column;
+  }
+
+  .gold-comment-composer button {
+    width: 100%;
+  }
+}

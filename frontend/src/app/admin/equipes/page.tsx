@@ -1,14 +1,7 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-
-type User = {
-  firstName?: string;
-  lastName?: string;
-  role?: string;
-};
+import { useMemo, useState } from "react";
 
 type AgentRole = "MAILING_AGENT" | "GOLD_CALLER";
 
@@ -27,16 +20,6 @@ type Team = {
   active: boolean;
 };
 
-const modules = [
-  { label: "Tableau de bord", href: "/admin", icon: "▦" },
-  { label: "Gestion des agents", href: "/admin/agents", icon: "♙" },
-  { label: "Gestion des équipes", href: "/admin/equipes", icon: "♧" },
-  { label: "Performances et KPI", href: "/admin/performances", icon: "▥" },
-  { label: "Transferts", href: "/admin/transferts", icon: "⇄" },
-  { label: "Présences et horaires", href: "/admin/presences", icon: "◷" },
-  { label: "Paramètres", href: "/admin/parametres", icon: "⚙" },
-];
-
 const initialTeams: Team[] = [
   { id: 1, name: "TEAM-01", members: [], active: true },
   { id: 2, name: "TEAM-02", members: [], active: true },
@@ -46,9 +29,6 @@ const initialTeams: Team[] = [
 ];
 
 export default function EquipesPage() {
-  const router = useRouter();
-
-  const [user, setUser] = useState<User | null>(null);
   const [teams, setTeams] = useState<Team[]>(initialTeams);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("ALL");
@@ -60,35 +40,6 @@ export default function EquipesPage() {
     email: "",
     role: "MAILING_AGENT" as AgentRole,
   });
-
-  useEffect(() => {
-    const token = sessionStorage.getItem("accessToken");
-    const storedUser = sessionStorage.getItem("user");
-
-    if (!token || !storedUser) {
-      router.replace("/");
-      return;
-    }
-
-    try {
-      const parsedUser = JSON.parse(storedUser);
-
-      if (parsedUser.role !== "ADMIN") {
-        router.replace("/");
-        return;
-      }
-
-      setUser(parsedUser);
-    } catch {
-      sessionStorage.clear();
-      router.replace("/");
-    }
-  }, [router]);
-
-  function logout() {
-    sessionStorage.clear();
-    router.replace("/");
-  }
 
   const totalMailing = teams.reduce(
     (total, team) =>
@@ -204,54 +155,7 @@ export default function EquipesPage() {
   }
 
   return (
-    <main className="admin-layout">
-      <aside className="admin-sidebar">
-        <div className="admin-brand">
-          <span className="admin-brand-icon">CC</span>
-          <div>
-            <strong>CALL CENTER</strong>
-            <small>MANAGER</small>
-          </div>
-        </div>
-
-        <div className="admin-user">
-          <div className="admin-avatar">
-            {user?.firstName?.charAt(0).toUpperCase() || "A"}
-          </div>
-          <div>
-            <strong>
-              {user
-                ? `${user.firstName || ""} ${user.lastName || ""}`
-                : "Chargement..."}
-            </strong>
-            <span>Administrateur</span>
-          </div>
-        </div>
-
-        <div className="admin-nav-label">ESPACE ADMINISTRATION</div>
-
-        <nav className="admin-nav">
-          {modules.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={
-                item.href === "/admin/equipes" ? "active" : ""
-              }
-            >
-              <span>{item.icon}</span> {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="admin-sidebar-bottom">
-          <button type="button" onClick={logout}>
-            <span>↪</span> Se déconnecter
-          </button>
-        </div>
-      </aside>
-
-      <section className="admin-content">
+    <>
         <header className="admin-header">
           <div>
             <span className="admin-eyebrow">ADMINISTRATION / ÉQUIPES</span>
@@ -469,8 +373,6 @@ export default function EquipesPage() {
         <footer className="admin-footer">
           CALL CENTER MANAGER <span>•</span> Gestion des équipes
         </footer>
-      </section>
-
       {modalOpen && selectedTeam && (
         <div
           className="team-modal-backdrop"
@@ -570,6 +472,6 @@ export default function EquipesPage() {
           </form>
         </div>
       )}
-    </main>
+    </>
   );
 }

@@ -1,15 +1,49 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import "./gold.css";
+
+type GoldUser = {
+  firstName?: string;
+  lastName?: string;
+  role?: string;
+};
+
+const performanceIndicators = [
+  {
+    id: "calls",
+    icon: "☎",
+    label: "Appels effectués",
+    color: "red",
+  },
+  {
+    id: "duration",
+    icon: "◷",
+    label: "Durée des appels",
+    color: "purple",
+  },
+  {
+    id: "response",
+    icon: "◎",
+    label: "Taux de réponse",
+    color: "green",
+  },
+  {
+    id: "sales",
+    icon: "◆",
+    label: "Ventes réalisées",
+    color: "gold",
+  },
+];
 
 export default function GoldPage() {
   const router = useRouter();
-  const [user, setUser] = useState<{
-    firstName?: string;
-    lastName?: string;
-    role?: string;
-  } | null>(null);
+
+  const [user, setUser] = useState<GoldUser | null>(null);
+  const [availability, setAvailability] = useState("Disponible");
+  const [comment, setComment] = useState("");
 
   useEffect(() => {
     const token = sessionStorage.getItem("accessToken");
@@ -40,38 +74,67 @@ export default function GoldPage() {
     router.replace("/");
   }
 
+  const fullName = user
+    ? `${user.firstName || ""} ${user.lastName || ""}`.trim()
+    : "Chargement...";
+
   return (
     <main className="gold-layout">
+
+      {/* SIDEBAR GAUCHE */}
       <aside className="gold-sidebar">
+
         <div className="gold-brand">
-          <span className="gold-brand-icon">CC</span>
+          <div className="gold-brand-icon">CC</div>
           <div>
             <strong>CALL CENTER</strong>
             <small>MANAGER</small>
           </div>
         </div>
 
-        <div className="gold-user">
+        <div className="gold-profile">
           <div className="gold-avatar">
             {user?.firstName?.charAt(0).toUpperCase() || "G"}
           </div>
-          <div>
-            <strong>
-              {user ? `${user.firstName || ""} ${user.lastName || ""}` : "Chargement..."}
-            </strong>
+          <div className="gold-profile-info">
+            <strong>{fullName}</strong>
             <span>Gold Caller</span>
+            <small>Équipe commerciale</small>
           </div>
         </div>
 
-        <div className="gold-nav-label">ESPACE DE TRAVAIL</div>
+        {/* INDICATEURS DE PERFORMANCE */}
+        <div className="gold-sidebar-title">
+          MES OBJECTIFS
+        </div>
 
-        <nav className="gold-nav">
-          <a className="active" href="#dashboard">Vue générale</a>
-          <a href="#calls">Appels</a>
-          <a href="#lives">Sessions Live</a>
-          <a href="#payments">Paiements</a>
-          <a href="#performance">Performances</a>
-        </nav>
+        <div className="gold-performance-list">
+          {performanceIndicators.map((item) => (
+            <article
+              className={`gold-performance-card ${item.color}`}
+              key={item.id}
+            >
+              <div className="gold-kpi-top">
+                <span className="gold-kpi-icon">{item.icon}</span>
+                <span className="gold-kpi-label">{item.label}</span>
+              </div>
+
+              <div className="gold-kpi-values">
+                <strong>—</strong>
+                <span>/ Objectif —</span>
+              </div>
+
+              <div className="gold-kpi-progress">
+                <div className="gold-kpi-progress-bar" />
+              </div>
+
+              <div className="gold-kpi-bottom">
+                <span>Progression</span>
+                <strong>— %</strong>
+              </div>
+            </article>
+          ))}
+        </div>
 
         <div className="gold-sidebar-bottom">
           <button type="button" onClick={logout}>
@@ -80,141 +143,218 @@ export default function GoldPage() {
         </div>
       </aside>
 
-      <section className="gold-content" id="dashboard">
+      {/* ZONE CENTRALE */}
+      <section className="gold-main">
+
         <header className="gold-header">
           <div>
-            <span className="gold-eyebrow">TABLEAU DE BORD</span>
-            <h1>Espace Gold Caller</h1>
-            <p>Gérez vos appels, vos sessions Live et le suivi des paiements.</p>
+            <span className="gold-eyebrow">ESPACE COMMERCIAL</span>
+            <h1>Tableau de bord Gold Caller</h1>
+            <p>Gérez vos appels et vos sessions Live.</p>
           </div>
-          <div className="gold-header-right">
+
+          <div className="gold-header-status">
             <span className="gold-status-dot" />
-            <span>Session connectée</span>
+            Session connectée
           </div>
         </header>
 
         <section className="gold-welcome">
           <div>
-            <span>ESPACE GOLD</span>
-            <h2>Bienvenue{user?.firstName ? `, ${user.firstName}` : ""} !</h2>
+            <span>BIENVENUE DANS VOTRE ESPACE</span>
+            <h2>
+              Bonjour{user?.firstName ? ` ${user.firstName}` : ""} !
+            </h2>
             <p>
-              Retrouvez ici vos activités commerciales et vos outils de travail.
+              Retrouvez vos activités commerciales et échangez avec votre équipe.
             </p>
           </div>
           <div className="gold-welcome-symbol">G</div>
         </section>
 
-        <section className="gold-kpi-grid" id="performance">
-          <article className="gold-kpi-card">
-            <span className="gold-kpi-icon">☎</span>
-            <span className="gold-kpi-label">Appels effectués</span>
-            <strong>—</strong>
-            <small>Données en attente d'intégration</small>
-          </article>
-
-          <article className="gold-kpi-card">
-            <span className="gold-kpi-icon">◉</span>
-            <span className="gold-kpi-label">Sessions Live</span>
-            <strong>—</strong>
-            <small>Données en attente d'intégration</small>
-          </article>
-
-          <article className="gold-kpi-card">
-            <span className="gold-kpi-icon">◆</span>
-            <span className="gold-kpi-label">Ventes réalisées</span>
-            <strong>—</strong>
-            <small>Données en attente d'intégration</small>
-          </article>
-
-          <article className="gold-kpi-card">
-            <span className="gold-kpi-icon">₣</span>
-            <span className="gold-kpi-label">Paiements confirmés</span>
-            <strong>—</strong>
-            <small>Données en attente d'intégration</small>
-          </article>
-        </section>
-
-        <section className="gold-main-grid">
-          <article className="gold-panel" id="calls">
-            <div className="gold-panel-heading">
-              <div>
-                <span className="gold-eyebrow">ACTIVITÉ</span>
-                <h2>Mes appels</h2>
-              </div>
-              <span className="gold-coming">À connecter</span>
-            </div>
-            <div className="gold-empty">
-              <div className="gold-empty-icon">☎</div>
-              <strong>Aucun appel disponible</strong>
-              <p>
-                La liste des prospects à appeler sera affichée ici après
-                l'intégration du module Gold.
-              </p>
-            </div>
-          </article>
-
-          <article className="gold-panel" id="lives">
-            <div className="gold-panel-heading">
-              <div>
-                <span className="gold-eyebrow">PLATEFORME</span>
-                <h2>Sessions Live</h2>
-              </div>
-              <span className="gold-coming">À connecter</span>
-            </div>
-            <div className="gold-live-box">
-              <div className="gold-live-icon">◉</div>
-              <strong>LiveCreators</strong>
-              <p>
-                Le suivi des sessions Live sera disponible après la mise en
-                place de l'intégration.
-              </p>
-              <button type="button" disabled>
-                Démarrer une session
-              </button>
-            </div>
-          </article>
-        </section>
-
-        <section className="gold-panel gold-tools-panel" id="payments">
+        {/* LIVE */}
+        <section className="gold-panel gold-live-panel" id="lives">
           <div className="gold-panel-heading">
             <div>
-              <span className="gold-eyebrow">OUTILS COMMERCIAUX</span>
-              <h2>Actions rapides</h2>
+              <span className="gold-eyebrow">PLATEFORME LIVE</span>
+              <h2>Mon Live</h2>
             </div>
-            <span className="gold-coming">Intégration à venir</span>
+            <span className="gold-coming">En attente</span>
           </div>
 
-          <div className="gold-tools-grid">
-            <button type="button" disabled>
-              <span>↗</span>
-              <strong>Envoyer un lien de paiement</strong>
-              <small>Disponible après intégration</small>
-            </button>
+          <div className="gold-live-content">
+            <div className="gold-live-visual">
+              <span>◉</span>
+              <strong>LiveCreators</strong>
+              <small>Votre espace de session Live</small>
+            </div>
 
-            <button type="button" disabled>
-              <span>▧</span>
-              <strong>Envoyer des photos</strong>
-              <small>Disponible après intégration</small>
-            </button>
+            <div className="gold-live-information">
+              <div>
+                <small>Statut de la session</small>
+                <strong>Non démarrée</strong>
+              </div>
+              <div>
+                <small>Appel en cours</small>
+                <strong>Aucun appel actif</strong>
+              </div>
+              <button type="button" disabled>
+                Démarrer mon Live
+              </button>
+            </div>
+          </div>
+        </section>
 
-            <button type="button" disabled>
-              <span>▶</span>
-              <strong>Envoyer des vidéos</strong>
-              <small>Disponible après intégration</small>
-            </button>
+        {/* APPEL EN COURS */}
+        <section className="gold-panel" id="calls">
+          <div className="gold-panel-heading">
+            <div>
+              <span className="gold-eyebrow">COMMUNICATION</span>
+              <h2>Appel en cours</h2>
+            </div>
+            <span className="gold-coming">À connecter</span>
+          </div>
 
+          <div className="gold-call-empty">
+            <div className="gold-empty-icon">☎</div>
+            <strong>Aucun appel actif</strong>
+            <p>
+              Les informations du prospect et le suivi de l'appel
+              apparaîtront ici après l'intégration du module.
+            </p>
+          </div>
+        </section>
+
+        {/* COMMENTAIRES */}
+        <section className="gold-panel gold-comments-panel">
+          <div className="gold-panel-heading">
+            <div>
+              <span className="gold-eyebrow">COLLABORATION</span>
+              <h2>Commentaires de l'équipe</h2>
+            </div>
+            <span className="gold-coming">À connecter</span>
+          </div>
+
+          <div className="gold-comment-types">
+            <div className="gold-comment-item">
+              <span className="gold-comment-avatar mailing-avatar">M</span>
+              <div>
+                <strong>Agent Mailing</strong>
+                <p>
+                  Les commentaires et informations transmis par les agents
+                  Mailing seront affichés ici.
+                </p>
+              </div>
+            </div>
+
+            <div className="gold-comment-item">
+              <span className="gold-comment-avatar admin-avatar">A</span>
+              <div>
+                <strong>Administration</strong>
+                <p>
+                  Les instructions et informations de l'administration
+                  seront affichées ici.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="gold-comment-composer">
+            <input
+              type="text"
+              placeholder="Écrire un commentaire..."
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              disabled
+            />
             <button type="button" disabled>
-              <span>✓</span>
-              <strong>Vérifier un paiement</strong>
-              <small>Disponible après intégration</small>
+              Envoyer
             </button>
           </div>
+
+          <small className="gold-integration-note">
+            La messagerie sera activée après intégration backend.
+          </small>
         </section>
 
         <footer className="gold-footer">
           CALL CENTER MANAGER <span>•</span> Espace Gold Caller
         </footer>
       </section>
+
+      {/* PANNEAU DROIT */}
+      <aside className="gold-actions-sidebar">
+
+        <div className="gold-actions-heading">
+          <span className="gold-eyebrow">ESPACE DE TRAVAIL</span>
+          <h2>Actions commerciales</h2>
+        </div>
+
+        <section className="gold-action-group">
+          <h3>PAIEMENTS</h3>
+
+          <button type="button" disabled>
+            <span>↗</span>
+            <div>
+              <strong>Envoyer un lien bancaire</strong>
+              <small>Transmission du lien de paiement</small>
+            </div>
+          </button>
+
+          <button type="button" disabled>
+            <span>✓</span>
+            <div>
+              <strong>Résultat du paiement</strong>
+              <small>Suivi de confirmation</small>
+            </div>
+          </button>
+        </section>
+
+        <section className="gold-action-group">
+          <h3>CONTENUS</h3>
+
+          <button type="button" disabled>
+            <span>▧</span>
+            <div>
+              <strong>Envoyer des photos</strong>
+              <small>Partage de médias</small>
+            </div>
+          </button>
+
+          <button type="button" disabled>
+            <span>▶</span>
+            <div>
+              <strong>Envoyer des vidéos</strong>
+              <small>Partage de vidéos</small>
+            </div>
+          </button>
+        </section>
+
+        <section className="gold-action-group">
+          <h3>DISPONIBILITÉ</h3>
+
+          <label htmlFor="gold-availability">Mon statut</label>
+          <select
+            id="gold-availability"
+            value={availability}
+            onChange={(e) => setAvailability(e.target.value)}
+          >
+            <option>Disponible</option>
+            <option>En pause</option>
+            <option>Occupé</option>
+          </select>
+
+          <p className="gold-availability-note">
+            Ce statut est uniquement visuel pour le moment.
+          </p>
+        </section>
+
+        <div className="gold-actions-footer">
+          <span className="gold-status-dot" />
+          Compte connecté
+        </div>
+      </aside>
+
     </main>
   );
 }
